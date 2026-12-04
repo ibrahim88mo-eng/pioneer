@@ -43,7 +43,7 @@ h3{margin:14px 0 6px}
 .sum .big b{font-size:28px}
 .neg{color:#b00020}.pos{color:#1b6b3a}
 .note{font-size:13px;color:#4f5b69;margin:6px 0}
-@media print{header button,header .btn,nav,.form,.act,.pgr{display:none}}
+@media print{#ver{display:none}header button,header .btn,nav,.form,.act,.pgr{display:none}}
 .pgr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.pgr button{min-width:34px}.pgr .cur{font-weight:bold}
 .rpt{background:#fff;border:1px solid #c9d1db;padding:16px;margin-top:10px}.rpt h2{margin:0 0 4px}.rpt h3{margin:12px 0 4px;font-size:15px}.rpt table{margin-bottom:6px}.rpt td,.rpt th{padding:4px 6px;font-size:13px}
 @media print{body.pr #main>*:not(#prj),body.pr header,body.pr nav{display:none!important}body.pr .rpt{border:0;padding:0}body.pr #prj .pgr{display:none}@page{size:A4;margin:12mm}}
@@ -524,5 +524,5 @@ boot();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-</body>
+<div id="ver" style="position:fixed;bottom:2px;left:6px;font-size:11px;color:#8a95a3;z-index:1">إصدار 3.3 - ترقيم الصفحات</div></body>
 </html>
