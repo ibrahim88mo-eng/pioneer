@@ -300,7 +300,8 @@ async function auditTab(){
  $('#main').innerHTML='<p>جاري التحميل...</p>';
  const r=await sb.from('audit_log').select('*').order('at',{ascending:false}).limit(300);
  if(r.error){$('#main').innerHTML='<div class="card">تعذر تحميل السجل: '+esc(r.error.message)+'<br>شغّل ملف security-update.sql في Supabase.</div>';return}
- $('#main').innerHTML='<p class="note">آخر 300 عملية، من الأحدث للأقدم.</p>'+tbl(['الوقت','المستخدم','العملية','القسم','التفاصيل'],r.data.map(x=>({v:[new Date(x.at).toLocaleString('en-GB'),x.user_email||'-',ACT[x.action]||x.action,x.tbl==='settings'?'إعدادات':kn((x.new_data||x.old_data||{}).kind),dsum(x)]})))}
+ const all=r.data.map(x=>({v:[new Date(x.at).toLocaleString('en-GB'),x.user_email||'-',ACT[x.action]||x.action,x.tbl==='settings'?'إعدادات':kn((x.new_data||x.old_data||{}).kind),dsum(x)]}));
+ const paint=()=>{const pgr=pager('audit',all.length,paint);$('#main').innerHTML='<p class="note">آخر 300 عملية، من الأحدث للأقدم.</p>'+tbl(['الوقت','المستخدم','العملية','القسم','التفاصيل'],all.slice(pgr.from,pgr.to))+pgr.html;pgr.bind($('#main'))};paint()}
 async function usersTab(){
  const r=await sb.from('profiles').select('id,email,role').order('email');
  if(r.error){$('#main').innerHTML='<div class="card">تعذر تحميل المستخدمين: '+esc(r.error.message)+'</div>';return}
